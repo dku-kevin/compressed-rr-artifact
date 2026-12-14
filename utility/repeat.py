@@ -57,7 +57,7 @@ def main():
     assert a.shape==(96,6)
     # The two exact one-report references are separate from the Monte Carlo estimates.
     single=json.loads((HERE.parent/'expected/single.json').read_bytes())
-    result={'unit':'% for native absolute accuracy; percentage points for gain',
+    result={'unit':'native_known_one_report is a probability. Report accuracies are percentages and gains are percentage points.',
             'replicates':16,'paths_per_cohort_per_rep':2048,'cohorts':32,
             'prior_sessions':total,'native_known_one_report':float(Fraction(single['exact_native'])),
             'capped_known_one_report_gain_pp':single['banks']['capped']['gain_percentage_points'],

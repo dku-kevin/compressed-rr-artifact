@@ -49,7 +49,7 @@ python -IB relabel/common_prior.py
 python -B utility/independent_eight.py
 ~~~
 
-The quick subset verifies the manifest, finite identities, three-bit witness, fixed tables, one-report decisions, collision tests and packed frames for the fixed tables. Use the full run to check the five-bit minimax interval, the two figures, relabelings, repeated-report experiments and the permanent-response information table. The manuscript source package includes separate checks for asymptotic arguments. Each tracked file except the manifest itself has a SHA-256 entry in `SHA256SUMS`. Preserve line endings when copying the repository.
+The quick subset verifies the manifest, finite identities, three-bit witness, fixed tables, one-report decisions, collision tests and packed frames for the fixed tables. Use the full run to check the five-bit minimax interval, the two figures, relabelings, repeated-report experiments and the permanent-response information table. The [finite checks](#proof-checks) for the asymptotic arguments and the [Lean checks](#lean-checks) run separately. Each tracked file except the manifest itself has a SHA-256 entry in `SHA256SUMS`. Preserve line endings when copying the repository.
 
 ## Finite bounds in Proposition 3
 
@@ -151,6 +151,8 @@ For each candidate the replay checks all 260,096 combinations of a pair and a re
 
 The certified upper bounds on worst-prior excess for the 24- and 30-microbit candidates were 23.3836158782 and 28.8915724757 microbits, respectively. The first of these determined the choice of `capped.bin`. This comparison does not establish global optimality. The 136-table protocol has a separate certificate in `bounds/upper/`.
 
+To regenerate a worst-prior witness with NumPy, run `python -B five_bit/minimax.py data/capped.bin`. Replace the input with `data/baseline.bin`, `data/mean.bin` or `fixed_tables/expected/bank30000.bin` to check the other tables. The search proposes integer weights. The main driver verifies the stored weights with rational arithmetic and does not require a repeat of this search.
+
 ### Optional search for cyclic orderings
 
 The following search holds the fixed table constant and varies its ordering only. To repeat the search, compile relabel/search.cpp with GNU g++ -std=c++20 -O3 -static on a little-endian host with 32-bit unsigned int. Run the resulting program with four arguments, the table file, group size (16, 32 or 64), restart count (42 for capped and 7 for mean or baseline), and a new output path. For example, use `./search data/capped.bin 32 42 ordering.bin`. Each restart proposes 300000 swaps. The random engine is mt19937 seeded with 17351. Floating-point variation may change the candidate. The archived layouts determine all reported results.
@@ -167,7 +169,7 @@ python -IB relabel/common_prior.py --bank capped --all-layouts
 
 Compare each result to `expected/common_<bank>.json`. Each record gives excess in trillionths of a bit, the exact increase in top-two successes per million reports and all 32 cohort results. Divide the interval endpoints by one million to obtain microbits. The degree-14 expansion bounds the remainder by a geometric series. The second moments also agree with the variance formula in all 13,824 table, cohort and permutation combinations.
 
-For the equal-cost comparison between XOR 32 and cyclic 32, count a reversal when the excess intervals are disjoint and the corresponding exact gains have the opposite ordering. Counts are 16, 12 and 13 cohorts for the reference, mean-only and penalized tables, respectively. Only the reference table has a reversal after averaging over cohorts. The permutations were optimized separately, so these results apply to the supplied orderings.
+For the equal-cost comparison between XOR 32 and cyclic 32, count a reversal when the excess intervals are disjoint and the corresponding exact gains have the opposite ordering. Counts are 16, 12 and 13 cohorts for the reference, mean-only and penalized tables, respectively. Only the reference table has a reversal after averaging over cohorts. The XOR rule uses the same ordering for all tables. The cyclic orderings were optimized separately, so these comparisons apply to the supplied orderings.
 
 ## Selector results and other verification
 
@@ -185,7 +187,7 @@ Run `python -B relabel/run.py` from the repository root with NumPy 2.x to check 
 The two checks that use 15 designs have different controls.
 
 * **List decisions.** `relabel/top2.json` includes the 12 relabelings in Supplementary Table 1 and three fixed assignments (`xor1`, one per table). The 32-choice rows give the six entries in Table III.
-* **Packing.** `relabel/wire.json` includes the same 12 relabelings (99,072 checks) and three more cyclic orderings of the mean-only table (24,768 checks). The files `relabel/data/alternate_mean_16.bin`, `alternate_mean_32.bin` and `alternate_mean_64.bin` are used only for packing and bound checks. Each represents one alternative ordering with the indicated number of choices. Relabeling preserves the maximum over priors but can change the loss for a particular prior.
+* **Packing.** `relabel/wire.json` includes the same 12 relabelings (99,072 checks) and three more cyclic orderings of the mean-only table (24,768 checks). The files `relabel/data/alternate_mean_16.bin`, `alternate_mean_32.bin` and `alternate_mean_64.bin` are used only for packing and bound checks. Each represents one alternative ordering with the indicated number of choices. A single fixed permutation preserves the maximum over priors. Drawing a public permutation after the prior has been fixed can lower this maximum, as in Table III.
 
 The three base tables and the XOR ordering are in `data/`. Cyclic orderings are in `relabel/data/`. The 36 information calculations cover eight XOR group sizes (powers of two from 1 to 128) and three cyclic group sizes for each of the three tables, plus the three additional orderings of the mean-only table. The prior can depend on the installed table and ordering. It is fixed before drawing the public permutation.
 
@@ -201,8 +203,8 @@ The algebra directory retains small conditioning examples. The nonuniform exampl
 | Table II, uniform and worst-prior excess information | Three 512-byte tables in `data/`, `five_bit/evaluate.py`, `five_bit/minimax.py` | Endpoints in `expected/*_uniform.json` and `expected/*_worst.json` use 10⁻¹⁶ bits/report. Each fixed table uses fresh independent public cyclic shifts each report. Uniform gives equal mass to the 8,256 allowed inputs. Worst takes a supremum over priors on those inputs. |
 | Independent numerical certificate checks | `five_bit/independent.py`, `five_bit/witness_direct.py` | The former reconstructs the uniform calculation by a different fixed-address method at two addresses. The latter checks the penalized table's two extremal witnesses using separately computed pair residuals. The main driver verifies witnesses on all three tables without floating-point optimization. |
 | Public frequency model and exact one-report top-two success | `data/traffic.json`, `data/literal_sources.json`, `cityhash/`, `utility/top_two.py` | The native success probability is 58.9049078%. The penalized transcript improves it by 0.0000656721 percentage points. The script also evaluates the other two tables. |
-| Supplementary Figure 1(a) and the paired comparison for 1(b) | `utility/rank.cc`, `utility/repeat.py`, `expected/repeated.json` | 16 independent replicates × 2,048 panels × 32 cohorts per model. Pointwise t intervals describe Monte Carlo error conditional on the model, with the same panels observed at the six horizons. |
-| Supplementary Figure 1(b), exact gains at six horizons | `utility/exact.py` and `utility/tree.py`, `expected/panel-b.csv` | Independent computations give the same reduced fractions for all six gains in percentage points. |
+| Supplementary Figure 2(a) and the paired comparison for 2(b) | `utility/rank.cc`, `utility/repeat.py`, `expected/repeated.json` | 16 independent replicates × 2,048 panels × 32 cohorts per model. Pointwise t intervals describe Monte Carlo error conditional on the model, with the same panels observed at the six horizons. |
+| Supplementary Figure 2(b), exact gains at six horizons | `utility/exact.py` and `utility/tree.py`, `expected/panel-b.csv` | Independent computations give the same reduced fractions for all six gains in percentage points. |
 | Independent eight-report check | `utility/independent_eight.py`, `expected/eight.json` | A separate simulation of fresh direct and five-bit reports estimates +0.002438 percentage points. Rational enumeration gives 60.8260907% with eight native memoized reports and 64.1313314% when the collector sees the permanent response at the start, a difference of 3.3052407 points. |
 | Packed bytes and decoded checksum | `utility/frames.py`, `data/coordinate_permutation.bin`, `expected/frames.json` | All 8,256 sparse inputs. Selecting one of 32 installed layouts adds 5 setup bits to 635 relative-shift bits. Packed totals are 660,480 setup bytes and 5,160 address bytes versus 132,096 direct report bytes. Common installation, transport headers and timing fall outside the payload counts. |
 | Setup reuse and permanent state | `utility/reuse.py`, `utility/permanent.py` | Reusing 32 fixed rows with conditionally iid addresses gives two-report collision probability at least 1/32. For two marks, the native memoized probability is approximately 3.15 × 10⁻³⁴. The permanent table reports information enclosures under a uniform sparse-input prior, distinct from the ten-domain frequency model. |
@@ -213,15 +215,45 @@ The algebra directory retains small conditioning examples. The nonuniform exampl
 
 ## Figures and cross-checks
 
-The two `mt19937_64` streams for replicate r (0 through 15) use seeds 245671093 + 41719r and 937490202 + 51217r for the independent and memoized experiments. At each horizon, `expected/weights.json` reports the mean and maximum of the prior-weighted likelihood ratio W, its largest normalized share and (sum W)^2 / sum(W^2). The 1,048,576 paths per model are pooled for these diagnostics. The simulator accumulates them on the same draws as the paired estimates. Effective sample sizes describe the concentration of the weights. Uncertainty in the gain uses the 16 replicate means, with Student t intervals at 15 degrees of freedom. For the repeated-report simulator, the Windows MinGW build reserves 64 MiB of stack for the main thread.
+The two `mt19937_64` streams for replicate r (0 through 15) use seeds 245671093 + 41719r and 937490202 + 51217r for the independent and memoized experiments. At each horizon, `expected/weights.json` reports the mean and maximum of the prior-weighted likelihood ratio W, its largest normalized share and (sum W)^2 / sum(W^2). The 1,048,576 paths per model are pooled for these diagnostics. In `expected/repeated.json`, `native_known_one_report` is a probability. The estimates under `reports` use percent for native accuracy and percentage points for gains. The simulator accumulates them on the same draws as the paired estimates. Effective sample sizes describe the concentration of the weights. Uncertainty in the gain uses the 16 replicate means, with Student t intervals at 15 degrees of freedom. For the repeated-report simulator, the Windows MinGW build reserves 64 MiB of stack for the main thread.
 
-For Supplementary Figure 1(a), `figure.py` reconstructs the six paired estimates and pointwise 95% intervals from the 96 rows in `expected/replicates.txt`. Its six columns are replicate ID, horizon, native fresh success probability, fresh five-bit gain, native memoized success probability and early permanent-response gain. These four outcomes use probability units.
+For Supplementary Figure 2(a), `figure.py` reconstructs the six paired estimates and pointwise 95% intervals from the 96 rows in `expected/replicates.txt`. Its six columns are replicate ID, horizon, native fresh success probability, fresh five-bit gain, native memoized success probability and early permanent-response gain. These four outcomes use probability units.
 
-For Supplementary Figure 1(b), `utility/exact.py` conditions on the coordinates shared among domains and integrates the expected number of top-two scores above successive thresholds. An independent implementation in `utility/tree.py` convolves the conditional binomial laws and passes zero- and one-exceedance masses through the tree of coordinates. Both use integer masses and fractions.
+For Supplementary Figure 2(b), `utility/exact.py` conditions on the coordinates shared among domains and integrates the expected number of top-two scores above successive thresholds. An independent implementation in `utility/tree.py` convolves the conditional binomial laws and passes zero- and one-exceedance masses through the tree of coordinates. Both use integer masses and fractions.
 
 The file `expected/panel-b.csv` records exact gains as numerator and denominator in percentage points, rounded probabilities in percent, paired simulation estimates, pointwise limits and a coverage indicator. At 32 reports the exact gain is 1.052637 points. The outward-rounded paired pointwise interval [1.053966, 1.063470] misses this value. Such a miss can occur with a pointwise interval. The plotted values for panel (b) use exact probabilities throughout.
 
-Run `python -B figure.py` to verify both figures. It compares all coordinates for Supplementary Figure 1 against `expected/rank.tex` and checks the segment endpoints in `expected/finite.tex` against the five-bit bounds, the 128-table comparison and the cyclic-64 certificate. To write a fresh copy of Supplementary Figure 1 use `python -B figure.py plot.tex`. The TikZ files in the manuscript source archive give the corresponding plots. Only the fixed tables and their named relabelings enter the list experiment. Repeated fresh reports use the fixed penalized table.
+Run `python -B figure.py` to verify both figures. It compares all coordinates for Supplementary Figure 2 against `expected/rank.tex` and checks the segment endpoints for Supplementary Figure 1 in `expected/finite.tex` against the five-bit bounds, the 128-table comparison and the cyclic-64 certificate. To write a fresh copy of Supplementary Figure 2 use `python -B figure.py plot.tex`. The two TikZ files in `expected/` supply the corresponding plots in the supplement. Only the fixed tables and their named relabelings enter the list experiment. Repeated fresh reports use the fixed penalized table.
+
+<a id="proof-checks"></a>
+
+## Finite checks for the proofs
+
+Run `python -IB checks/run_checks.py` to test finite cases of the moment identities, projections, privacy bounds and transfer constructions, including the coefficients in Part I. The driver runs eight scripts in a temporary directory, checks three regenerated CSV files and compares its output with `checks/verification.txt`. Finite examples alone do not prove the asymptotic statements.
+
+Run `python -IB checks/examples.py` for the numerical comparisons in Parts K and L, including the one-bit rule, the antichain threshold and the risk bound. Run `python -IB checks/inmodel.py` for the four-coordinate example with a tie for second place in Part L.1.
+
+<a id="lean-checks"></a>
+
+## Selected finite checks in Lean 4
+
+Use Lean 4.19.0 with its standard library. From the repository root, run
+
+~~~sh
+python -IB lean/check_inputs.py
+python -IB lean/run_lean.py
+~~~
+
+The first command requires only Python. It compares the grid endpoints of the 140 unscaled rectangles, roots for 19 bands, all 129 weight rows and 185 entries in the two tests of Part J against `bounds/converse/verify.py` and `bounds/span.py`. The second command invokes Lean on each source and checks the reported axioms. If `lean` is outside the search path, pass `--lean` followed by the absolute path to the executable. Use `--jobs 1` to process one file at a time.
+
+| File | Supplement | Scope |
+|---|---|---|
+| `lean/A1.lean` | B.6 | The unscaled test on the 7 × 20 grid in $(\ell,x)$, with endpoints in units of $10^{-4}$. The label A1 comes from the [expanded proof](bounds/converse/Proof.md#a1). |
+| `lean/Repeat.lean` | B.5 | Repeated tensor indices and the 19 intervals of width 0.002 used for $T'_i$. This argument is B2 in the expanded proof. |
+| `lean/Rows.lean` | B.7 | Binomial masses, rounding and the lower bound of 7.99388 μbit conditional on the supplied row bounds. In `Repeat.lean` and `Rows.lean`, `w` is the weight $i$, and `p16` and `t16` encode $P_i$ and $T'_i$ in units of $10^{-16}$. |
+| `lean/Span.lean` | J | The tests at span thresholds 0 and 11, using the pair lower bound of 7.99388 μbit. The probability conclusions require the full input domain and worst excess at most 9.43075 μbit. |
+
+The 29 printed reports cover selected theorems. On Lean 4.19.0, 28 report no axioms and the rounding lemma `Rows.floorSound` uses `propext` and `Quot.sound`. The analytical reduction, the complete Python verifier and the remaining 1,342 scaled and central rectangles are outside the Lean checks. The Python verifier checks all 1,482 rectangles using rational arithmetic.
 
 ## Additional finite checks
 

@@ -2,9 +2,9 @@
 
 This repository accompanies *What the Collector Learns from Compressed Randomized Response*. It contains the public aggregate counts, synthetic report model, experimental code and finite certificates. Run the commands from the repository root with Python assertions enabled. All checks run offline after installation.
 
-[Supplementary material (PDF, 72 pages)](supplement/TIT_Supplement.pdf) · [Reproduction guide](REPRODUCTION.md)
+[Supplementary material (PDF)](supplement/TIT_Supplement.pdf) · [Reproduction guide](REPRODUCTION.md)
 
-The supplement contains the proofs, numerical bounds and experimental methods (Parts A–M). The experimental files from `TIT_Artifact.zip` are at the repository root. The scripts `checks/run_checks.py` and `checks/revision.py` mentioned on page 2 belong to the separate manuscript source archive, `TIT_Source.zip`.
+The supplement gives the proofs, numerical bounds and experimental methods in Parts A–M. The repository includes the [finite checks](REPRODUCTION.md#proof-checks) for the arguments in the paper and the [Lean 4 checks](REPRODUCTION.md#lean-checks) described in Part L.6.
 
 ## Getting started
 
@@ -38,6 +38,20 @@ The following commands require only Python 3.11 or later. Each command can run i
 
 The five-bit minimax excess lies in **[7.99388, 9.43075] μbit per report**. Its exact value remains open. See the [lower-bound argument](bounds/converse/Proof.md) and [upper-bound certificate](bounds/upper/README.md).
 
+### Proof checks
+
+Run the following from the repository root. The first four commands require only Python 3.11 or later. The last command also requires Lean 4.19.0 with the standard library.
+
+~~~sh
+python -IB checks/run_checks.py
+python -IB checks/examples.py
+python -IB checks/inmodel.py
+python -IB lean/check_inputs.py
+python -IB lean/run_lean.py
+~~~
+
+These checks are separate from `reproduce.py`. Lean verifies selected finite comparisons in Parts B and J. See [scope and notation](REPRODUCTION.md#lean-checks) for the hypotheses of each check.
+
 ## Locate a result
 
 | Paper label | File key | Fixed table | Design |
@@ -56,7 +70,8 @@ Replace `<key>` below with the corresponding file key. The three designs above e
 | Table III and Supplementary Table 1 | `relabel/tight.json`, `relabel/top2.json` and `expected/common_<key>.json`. The full run recomputes the ten-domain intervals. |
 | Table IV and Part M.3 | `expected/single.json`, `expected/repeated.json`, `expected/panel-b.csv` and `expected/sequence.txt` |
 | Supplementary Table 2 | `utility/repeat.py` and `expected/weights.json` |
-| Supplementary Figure 1 | `figure.py`, `expected/replicates.txt` and `expected/panel-b.csv`. Panel (a) uses simulation even for one report. Table IV uses the exact one-report result. Panel (b) uses exact values throughout. |
+| Supplementary Figure 1 | `figure.py` and `expected/finite.tex` compare the five-bit optimum with two other protocols. The setup costs exclude the reply. |
+| Supplementary Figure 2 | `figure.py`, `expected/replicates.txt` and `expected/panel-b.csv`. Panel (a) uses simulation even for one report. Table IV uses the exact one-report result. Panel (b) uses exact values throughout. |
 | Part M.5 | `relabel/wire.py` and `relabel/wire.json`. The 12 reported designs and three additional orderings account for 123,840 decoding checks. |
 
 In the uniform and worst-prior results for Table II, multiply integer excess endpoints by `10^-10` to obtain μbit. For `relabel/tight.json` and the excess endpoints in `expected/common_<key>.json`, multiply by `10^-6`. Gains in Tables II and III count additional top-two successes per million reports. Table IV reports gains in percentage points.

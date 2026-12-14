@@ -1,0 +1,94 @@
+--- coefficients.py ---
+All rational checks passed. Minimum over k=10..99 (0.99035915304317, 20)
+Endpoint k=100 [100, '-0.0157790927021696', '0.666666666666667', '1.00958643247396', '0.993770662708761', '0.990591881275926']
+[9, '0.00331084560669176', '-0.293166769095554', '1', '1', '0.984366482482756']
+[10, '-0.00354783600094834', '0.0386660605718793', '1.00006467497827', '0.999144581532881', '0.98456231735164']
+[12, '-0.0107579311700398', '0.396859091498607', '1.00059050951291', '0.993814676671056', '0.984836096288714']
+[20, '-0.0156364870821853', '0.657393772891596', '1.0017260519049', '0.99035915304317', '0.98549104286148']
+[64, '-0.0157790927017255', '0.666666666583822', '1.00605981020755', '0.992271903234319', '0.988426617247038']
+
+--- verify_core.py ---
+Slice projection tests row x input 23052
+Two-row kernel and orthogonal projection comparisons 484
+Stopped prefix: nonempty branches, first hits 46 surviving sets 73 multipliers G,U 795069921/644835872 420/199 signed differences 3960
+Shifted auxiliary levels and exact terminal variance checks 144
+PASS
+
+--- verify_cost.py ---
+Separate dependent-sampling example outside Part H: n=4, k=3, p=2/5, q=1/2, C=143/100, M=2. 8 groups, 65,536 events, 917,504 exact flow cuts passed.
+p=1/4. Enclosure widths below 1e-60. Both limits equal 2.
+dense epsilon=(8/3)ln2 n=    64 k= 32 C=2.012283727727489324 ceil(C)=3
+dense epsilon=(8/3)ln2 n=   128 k= 64 C=2.006200052247629209 ceil(C)=3
+dense epsilon=(8/3)ln2 n=   256 k=128 C=2.003114098611640588 ceil(C)=3
+dense epsilon=(8/3)ln2 n=   512 k=256 C=2.001560525854466856 ceil(C)=3
+dense epsilon=(8/3)ln2 n=  1024 k=512 C=2.000781126862360993 ceil(C)=3
+sparse epsilon=(4/3)ln2 n=  1024 k= 32 C=1.994977552347214574 ceil(C)=2
+sparse epsilon=(4/3)ln2 n=  4096 k= 64 C=1.997493195816264840 ceil(C)=2
+sparse epsilon=(4/3)ln2 n= 16384 k=128 C=1.998747707538141534 ceil(C)=2
+sparse epsilon=(4/3)ln2 n= 65536 k=256 C=1.999374131760236144 ceil(C)=2
+sparse epsilon=(4/3)ln2 n=262144 k=512 C=1.999687135450476357 ceil(C)=2
+Historical n=128, k=2, p=19/32, q=21/32, epsilon=2 ln(273/209)=0.534275086440297, H^2-L^2=30848/61009, M_out=2.
+Same total epsilon, sparse limiting C=1.242405293895110.
+
+--- verify_frontier.py ---
+Appendix A: polynomial identity for k 2 Gram entries 49
+Appendix A: polynomial identity for k 3 Gram entries 144
+G: nontrivial signed-product checks 1560 strictly negative 485
+H: k=2 iid Q at U=2 fails by 1/144
+H: U=2 at k=4,6,8,10,12,16,32,64 verified via rational enclosures
+H: iid Q cut frontier checks 12156 including U=2
+III and I: Sperner cutoff 4.0995850622406635 c2(k=9,10) -0.293166769095554 0.0386660605718793
+PASS
+
+--- verify_halves.py ---
+Accepted 1413720/1679616 ordered tables (2829 pairs of row multisets)
+Cross-half conditional laws checked for 256 pairs, minimum acceptance 112/243
+Input 0001 passed, 1530 multiset pairs with e != 0, 2829 with a nonzero transfer
+Input 0010 passed, 1530 multiset pairs with e != 0, 2829 with a nonzero transfer
+Input 0011 passed, 2701 multiset pairs with e != 0, 1782 with a nonzero transfer
+Input 0100 passed, 1530 multiset pairs with e != 0, 2829 with a nonzero transfer
+Input 0101 passed, 2701 multiset pairs with e != 0, 1782 with a nonzero transfer
+Input 0110 passed, 2701 multiset pairs with e != 0, 1782 with a nonzero transfer
+Input 1000 passed, 1530 multiset pairs with e != 0, 2829 with a nonzero transfer
+Input 1001 passed, 2701 multiset pairs with e != 0, 1782 with a nonzero transfer
+Input 1010 passed, 2701 multiset pairs with e != 0, 1782 with a nonzero transfer
+Input 1100 passed, 2701 multiset pairs with e != 0, 1782 with a nonzero transfer
+PASS for all 10 inputs and 16 reports, privacy ratio at most 9/4 (exact rational arithmetic)
+
+--- verify_shift.py ---
+Accepted 249048/1679616 ordered tables (465 pairs of row multisets)
+Cross-half conditional laws checked for 256 pairs, minimum acceptance 2/81
+Input 0001 passed, 465 multiset pairs with e != 0, 465 with a nonzero transfer
+Input 0010 passed, 465 multiset pairs with e != 0, 465 with a nonzero transfer
+Input 0011 passed, 465 multiset pairs with e != 0, 346 with a nonzero transfer
+Input 0100 passed, 465 multiset pairs with e != 0, 465 with a nonzero transfer
+Input 0101 passed, 465 multiset pairs with e != 0, 346 with a nonzero transfer
+Input 0110 passed, 465 multiset pairs with e != 0, 346 with a nonzero transfer
+Input 1000 passed, 465 multiset pairs with e != 0, 465 with a nonzero transfer
+Input 1001 passed, 465 multiset pairs with e != 0, 346 with a nonzero transfer
+Input 1010 passed, 465 multiset pairs with e != 0, 346 with a nonzero transfer
+Input 1100 passed, 465 multiset pairs with e != 0, 346 with a nonzero transfer
+PASS for all 10 inputs and 16 reports, privacy ratio at most 14641/6561 (exact rational arithmetic)
+
+--- verify_ratio.py ---
+10 0.8370793886277 0.9991445815329 0.9992838470256 0.9845623173516
+12 0.8308707466092 0.9938146766711 0.9948554139378 0.9848360962887
+19 0.8136839808492 0.9903840283769 0.9921615945679 0.9854196046202
+20 0.8117505344492 0.9903591530432 0.9921598082895 0.9854910428615
+40 0.7896805863877 0.9911795008424 0.9930216774118 0.9868618625434
+99 0.7751606826092 0.9937314559625 0.9951340129290 0.9905349463801
+100 0.7750635784123 0.9937706627088 0.9951650928526 0.9905918812759
+150 0.7718725598031 0.9955432287406 0.9965564394508 0.9931845067268
+Minimum 20 0.9921598082895 tail 0.9931845067268
+PASS
+
+--- verify_amplitude.py ---
+Nonzero-address means and covariances verified for D=16, M=13.
+k= 10 p= 19/32 q= 261/400 amp= 9/25 c2= -0.0048790363841838 U/A= -0.0000036184143069 -0.0000036184143069 ratio < 0.9999982000000000
+k= 10 p= 19/32 q= 21/32 amp= 9/25 c2= 0.0386660605718793 U/A= -0.0001107857170160 -0.0001107857170160 ratio < 0.9999447000000000
+k= 12 p= 19/32 q= 21/32 amp= 7/20 c2= 0.3968590914986067 U/A= -0.0008040953063345 -0.0008040953063345 ratio < 0.9995980000000000
+k= 20 p= 19/32 q= 21/32 amp= 169/500 c2= 0.6573937728915962 U/A= -0.0010149632307950 -0.0010149632307950 ratio < 0.9994930000000000
+k= 64 p= 19/32 q= 21/32 amp= 8/25 c2= 0.6666666665838223 U/A= -0.0005654035697603 -0.0005654035697603 ratio < 0.9997180000000000
+PASS
+
+PASS: eight scripts and three tables. Finite checks do not prove asymptotic statements.

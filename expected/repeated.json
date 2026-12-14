@@ -1,5 +1,5 @@
 {
-  "unit": "% for native absolute accuracy; percentage points for gain",
+  "unit": "native_known_one_report is a probability. Report accuracies are percentages and gains are percentage points.",
   "replicates": 16,
   "paths_per_cohort_per_rep": 2048,
   "cohorts": 32,
