@@ -1,0 +1,161 @@
+{
+  "paths": 1048576,
+  "reports": {
+    "1": {
+      "fresh": {
+        "ess": 1038887.1549440895,
+        "mean_weight": 1.0000967250910633,
+        "maximum_weight": 1.2216066481994465,
+        "largest_share": 1.1649022098666084e-06
+      },
+      "transcript": {
+        "ess": 1038881.4144303655,
+        "mean_weight": 1.000094198326868,
+        "maximum_weight": 1.2216066481994465,
+        "largest_share": 1.1649051530225629e-06
+      },
+      "memoized": {
+        "ess": 1038869.2243134744,
+        "mean_weight": 0.9999385932910416,
+        "maximum_weight": 1.2216066481994463,
+        "largest_share": 1.1650864292622104e-06
+      },
+      "permanent": {
+        "ess": 895231.3866586332,
+        "mean_weight": 0.9991694981907873,
+        "maximum_weight": 2.6942393155557878,
+        "largest_share": 2.5715625248268813e-06
+      }
+    },
+    "2": {
+      "fresh": {
+        "ess": 1029075.9199832024,
+        "mean_weight": 1.000063507749417,
+        "maximum_weight": 1.4657164454990514,
+        "largest_share": 1.3977273626876035e-06
+      },
+      "transcript": {
+        "ess": 1029064.0763703156,
+        "mean_weight": 1.0000594502810511,
+        "maximum_weight": 1.4652787635878992,
+        "largest_share": 1.3973156524010326e-06
+      },
+      "memoized": {
+        "ess": 1030027.4296845808,
+        "mean_weight": 0.9999952404120607,
+        "maximum_weight": 1.4589958198518842,
+        "largest_share": 1.3914134636915623e-06
+      },
+      "permanent": {
+        "ess": 895231.3866586332,
+        "mean_weight": 0.9991694981907873,
+        "maximum_weight": 2.6942393155557878,
+        "largest_share": 2.5715625248268813e-06
+      }
+    },
+    "4": {
+      "fresh": {
+        "ess": 1009097.1108181274,
+        "mean_weight": 0.9999275905413696,
+        "maximum_weight": 1.9525216614228682,
+        "largest_share": 1.8622046019529358e-06
+      },
+      "transcript": {
+        "ess": 1009073.8675198657,
+        "mean_weight": 0.9999183123063939,
+        "maximum_weight": 1.9541406116646098,
+        "largest_share": 1.8637659587335284e-06
+      },
+      "memoized": {
+        "ess": 1014656.4712912597,
+        "mean_weight": 0.9998560623177046,
+        "maximum_weight": 1.7588520489846895,
+        "largest_share": 1.6776134972737909e-06
+      },
+      "permanent": {
+        "ess": 895231.3866586332,
+        "mean_weight": 0.9991694981907873,
+        "maximum_weight": 2.6942393155557878,
+        "largest_share": 2.5715625248268813e-06
+      }
+    },
+    "8": {
+      "fresh": {
+        "ess": 967843.1810037795,
+        "mean_weight": 0.9999144407981236,
+        "maximum_weight": 3.4367713749684334,
+        "largest_share": 3.2778410411309453e-06
+      },
+      "transcript": {
+        "ess": 967797.161046821,
+        "mean_weight": 0.9999025550390696,
+        "maximum_weight": 3.438069520482919,
+        "largest_share": 3.2791181332420914e-06
+      },
+      "memoized": {
+        "ess": 990664.7773064962,
+        "mean_weight": 0.999749228773318,
+        "maximum_weight": 2.142489743091143,
+        "largest_share": 2.043749954833053e-06
+      },
+      "permanent": {
+        "ess": 895231.3866586332,
+        "mean_weight": 0.9991694981907873,
+        "maximum_weight": 2.6942393155557878,
+        "largest_share": 2.5715625248268813e-06
+      }
+    },
+    "16": {
+      "fresh": {
+        "ess": 880421.6180760489,
+        "mean_weight": 1.0003198094787218,
+        "maximum_weight": 8.113393607850536,
+        "largest_share": 7.735061356761312e-06
+      },
+      "transcript": {
+        "ess": 880320.9977983163,
+        "mean_weight": 1.0003071476294725,
+        "maximum_weight": 8.067878692995238,
+        "largest_share": 7.69176618963918e-06
+      },
+      "memoized": {
+        "ess": 958699.4040864035,
+        "mean_weight": 0.9996929368108773,
+        "maximum_weight": 2.386783329193459,
+        "largest_share": 2.2769131160811846e-06
+      },
+      "permanent": {
+        "ess": 895231.3866586332,
+        "mean_weight": 0.9991694981907873,
+        "maximum_weight": 2.6942393155557878,
+        "largest_share": 2.5715625248268813e-06
+      }
+    },
+    "32": {
+      "fresh": {
+        "ess": 695681.9841793284,
+        "mean_weight": 1.0007288755726371,
+        "maximum_weight": 35.0418802888445,
+        "largest_share": 3.339420101266756e-05
+      },
+      "transcript": {
+        "ess": 695283.6560757553,
+        "mean_weight": 1.0007131611291442,
+        "maximum_weight": 35.85609476509775,
+        "largest_share": 3.417066747230416e-05
+      },
+      "memoized": {
+        "ess": 925569.7873021096,
+        "mean_weight": 0.9993232664256222,
+        "maximum_weight": 2.5140066324036487,
+        "largest_share": 2.399167153561688e-06
+      },
+      "permanent": {
+        "ess": 895231.3866586332,
+        "mean_weight": 0.9991694981907873,
+        "maximum_weight": 2.6942393155557878,
+        "largest_share": 2.5715625248268813e-06
+      }
+    }
+  }
+}

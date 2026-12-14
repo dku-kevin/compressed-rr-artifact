@@ -1,0 +1,14 @@
+{
+  "reports": 8256,
+  "down_bits": 640,
+  "up_bits": 5,
+  "packed_setup_bytes": 660480,
+  "permutation_states": 32,
+  "static_layout_bytes": 112,
+  "packed_address_bytes": 5160,
+  "direct_raw_bytes": 132096,
+  "decoded_sha256": "7727fa60196451e46f04a8865196a8e823f5f440ddd53c3a23f9d5172e362d02",
+  "bank_sha256": "2a82aa62d4ccf5a900f5c77dcbc39f09deec62553c8cd64e8f219aecde043a8e",
+  "setup_sha256": "4e01058037da524c26437f09b901ed354235bd06eab8f8b3871c19273ff98317",
+  "address_sha256": "ab688744564293674b1fb836a7c7bd00f725df24eead56bc09b92e13a10d5437"
+}

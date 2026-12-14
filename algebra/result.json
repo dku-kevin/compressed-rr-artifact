@@ -1,0 +1,43 @@
+{
+  "original_event": {
+    "rows": 8,
+    "histograms_examined": 490314,
+    "histograms_kept": 170,
+    "accepted_ordered_tables": 5806080,
+    "conditioning_mass": "2835/2097152",
+    "prior_rows": [
+      "1/16"
+    ],
+    "min_A_over_lambda": "5/36",
+    "max_error_without_f": "28963/46665216",
+    "corrected_range": [
+      "81/100",
+      "121/100"
+    ],
+    "max_chi_square": "797/313632",
+    "normalization_checks": 1700,
+    "output_equalities": 160,
+    "result": "PASS"
+  },
+  "asymmetric_event": {
+    "rows": 64,
+    "histograms_examined": 81,
+    "histograms_kept": 81,
+    "accepted_ordered_tables": 680691592664129841751794403568583298247122901266709751000000000000000,
+    "conditioning_mass": "387540881237053013977349089768248433392587299569091796875/3557702244900861779616271187262348179890451798551966241897003876352",
+    "prior_rows": [
+      "1/12",
+      "1/24"
+    ],
+    "min_A_over_lambda": "709919/712008",
+    "max_error_without_f": "97/10680120",
+    "corrected_range": [
+      "81/100",
+      "121/100"
+    ],
+    "max_chi_square": "41069117531/1409525164233450",
+    "normalization_checks": 810,
+    "output_equalities": 160,
+    "result": "PASS"
+  }
+}

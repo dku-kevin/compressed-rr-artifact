@@ -1,0 +1,66 @@
+% Panel (a) uses paired replicates. Panel (b) uses exact integer probability masses.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,outer sep=0pt]
+\definecolor{fresh}{RGB}{0,77,118}\definecolor{early}{RGB}{142,53,26}
+\begin{scope}[shift={(0,3.58)}]
+\node[anchor=west,inner sep=0pt,font=\footnotesize\bfseries] at (0,2.67) {(a) Independent reports};
+\draw[black!23,thin] (0,0.00000) -- (6.0,0.00000);
+\node[anchor=east] at (0,0.00000) {0.000};
+\draw[black!23,thin] (0,0.45400) -- (6.0,0.45400);
+\node[anchor=east] at (0,0.45400) {0.002};
+\draw[black!23,thin] (0,0.90800) -- (6.0,0.90800);
+\node[anchor=east] at (0,0.90800) {0.004};
+\draw[black!23,thin] (0,1.36200) -- (6.0,1.36200);
+\node[anchor=east] at (0,1.36200) {0.006};
+\draw[black!23,thin] (0,1.81600) -- (6.0,1.81600);
+\node[anchor=east] at (0,1.81600) {0.008};
+\draw[black!23,thin] (0,2.27000) -- (6.0,2.27000);
+\node[anchor=east] at (0,2.27000) {0.010};
+\draw[black!75,thin] (0,2.30) -- (0,0) -- (6,0);
+\draw[fresh,solid,line width=.85pt] (0.24,0.01526663) -- (1.34,0.08189354) -- (2.44,0.25342999) -- (3.54,0.55550750) -- (4.64,1.12408176) -- (5.74,2.07547980);
+\node[below] at (0.24,0) {1};
+\draw[fresh,fill=white,line width=.7pt] (0.24,0.01526663) circle[radius=1.55pt];
+\draw[black,line width=.45pt] (0.24,0.01369713) -- (0.24,0.01683613) (0.24,0.01369713) ++(-.072,0) -- ++(.144,0) (0.24,0.01683613) ++(-.072,0) -- ++(.144,0);
+\node[below] at (1.34,0) {2};
+\draw[fresh,fill=white,line width=.7pt] (1.34,0.08189354) circle[radius=1.55pt];
+\draw[black,line width=.45pt] (1.34,0.07959234) -- (1.34,0.08419475) (1.34,0.07959234) ++(-.072,0) -- ++(.144,0) (1.34,0.08419475) ++(-.072,0) -- ++(.144,0);
+\node[below] at (2.44,0) {4};
+\draw[fresh,fill=white,line width=.7pt] (2.44,0.25342999) circle[radius=1.55pt];
+\draw[black,line width=.45pt] (2.44,0.24786080) -- (2.44,0.25899919) (2.44,0.24786080) ++(-.072,0) -- ++(.144,0) (2.44,0.25899919) ++(-.072,0) -- ++(.144,0);
+\node[below] at (3.54,0) {8};
+\draw[fresh,fill=white,line width=.7pt] (3.54,0.55550750) circle[radius=1.55pt];
+\draw[black,line width=.45pt] (3.54,0.54825499) -- (3.54,0.56276002) (3.54,0.54825499) ++(-.072,0) -- ++(.144,0) (3.54,0.56276002) ++(-.072,0) -- ++(.144,0);
+\node[below] at (4.64,0) {16};
+\draw[fresh,fill=white,line width=.7pt] (4.64,1.12408176) circle[radius=1.55pt];
+\draw[black,line width=.45pt] (4.64,1.10632844) -- (4.64,1.14183508) (4.64,1.10632844) ++(-.072,0) -- ++(.144,0) (4.64,1.14183508) ++(-.072,0) -- ++(.144,0);
+\node[below] at (5.74,0) {32};
+\draw[fresh,fill=white,line width=.7pt] (5.74,2.07547980) circle[radius=1.55pt];
+\draw[black,line width=.45pt] (5.74,2.04135548) -- (5.74,2.10960411) (5.74,2.04135548) ++(-.072,0) -- ++(.144,0) (5.74,2.10960411) ++(-.072,0) -- ++(.144,0);
+\end{scope}
+\begin{scope}[shift={(0,0)}]
+\node[anchor=west,inner sep=0pt,font=\footnotesize\bfseries] at (0,2.67) {(b) Early disclosure (exact)};
+\draw[black!23,thin] (0,0.00000) -- (6.0,0.00000);
+\node[anchor=east] at (0,0.00000) {0};
+\draw[black!23,thin] (0,0.75667) -- (6.0,0.75667);
+\node[anchor=east] at (0,0.75667) {2};
+\draw[black!23,thin] (0,1.51333) -- (6.0,1.51333);
+\node[anchor=east] at (0,1.51333) {4};
+\draw[black!23,thin] (0,2.27000) -- (6.0,2.27000);
+\node[anchor=east] at (0,2.27000) {6};
+\draw[black!75,thin] (0,2.30) -- (0,0) -- (6,0);
+\draw[early,dashed,line width=.85pt] (0.24,1.97733026) -- (1.34,1.82378731) -- (2.44,1.58958887) -- (3.54,1.25048274) -- (4.64,0.82630013) -- (5.74,0.39824766);
+\node[below] at (0.24,0) {1};
+\draw[early,fill=white,line width=.7pt] (0.24,1.97733026) ++(-.054,-.054) rectangle ++(.108,.108);
+\node[below] at (1.34,0) {2};
+\draw[early,fill=white,line width=.7pt] (1.34,1.82378731) ++(-.054,-.054) rectangle ++(.108,.108);
+\node[below] at (2.44,0) {4};
+\draw[early,fill=white,line width=.7pt] (2.44,1.58958887) ++(-.054,-.054) rectangle ++(.108,.108);
+\node[below] at (3.54,0) {8};
+\draw[early,fill=white,line width=.7pt] (3.54,1.25048274) ++(-.054,-.054) rectangle ++(.108,.108);
+\node[below] at (4.64,0) {16};
+\draw[early,fill=white,line width=.7pt] (4.64,0.82630013) ++(-.054,-.054) rectangle ++(.108,.108);
+\node[below] at (5.74,0) {32};
+\draw[early,fill=white,line width=.7pt] (5.74,0.39824766) ++(-.054,-.054) rectangle ++(.108,.108);
+\end{scope}
+\node[rotate=90] at (-1.28,3.0) {Top-two gain (percentage points)};
+\node at (3,-.65) {Number of reports};
+\end{tikzpicture}

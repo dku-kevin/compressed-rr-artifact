@@ -1,0 +1,15 @@
+{
+  "records": 511,
+  "record_cardinalities": {
+    "8": 476,
+    "7": 35
+  },
+  "source_sha256": "2a4b4948cd7fe2b027d973efca309ef145a3e5fe5938597743d082fd8b51108b",
+  "reference_probability_sum": "1",
+  "public_state_probability_sum": "1",
+  "state_and_inputs_normalized": 4218816,
+  "exact_native_pattern_weight_masses": 645,
+  "max_pure_odds": "74529/43681",
+  "state_label_entropy_bits": 6.414845994816594,
+  "uniform_permutation_entropy_bits": 716.161722083622
+}

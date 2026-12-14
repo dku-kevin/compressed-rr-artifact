@@ -1,0 +1,23 @@
+% Interval endpoints in microbits. Verified against certificate outputs by figure.py.
+\begin{tikzpicture}[x=.785cm,y=.73cm,font=\small]
+\definecolor{navy}{RGB}{22,58,88}
+\definecolor{greenline}{RGB}{0,102,100}
+\node[anchor=west,font=\bfseries\small,text=navy] at (1.55,3.75) {Maximum excess over priors in microbits per report};
+\foreach \xx in {7,8,...,16}{
+ \draw[black!18,thin] (\xx,.45)--(\xx,3.26);
+ \node[below] at (\xx,.42){\xx};
+}
+\draw[black!70] (7,.45)--(16,.45);
+\node[anchor=west] at (1.55,2.95) {Five-bit optimum};
+\node[anchor=west] at (1.55,1.95) {128 tables (724 bits)};
+\node[anchor=west] at (1.55,.95) {Cyclic, 64 choices (641 bits)};
+\draw[greenline,line width=2.4pt] (7.99388,2.95)--(9.43075,2.95);
+\foreach \xx in {7.99388,9.43075} \draw[greenline,line width=1.1pt] (\xx,2.79)--(\xx,3.11);
+\draw[navy,line width=1pt] (9.969721774,1.95)--(9.969721778,1.95);
+\fill[navy] (9.969721778,1.95) circle[radius=2.3pt];
+\draw[navy,line width=1pt] (15.056499,.95)--(15.066300,.95);
+\foreach \xx in {15.056499,15.066300} \draw[navy,line width=.95pt] (\xx,.83)--(\xx,1.07);
+\node[anchor=west,font=\footnotesize] at (16.2,2.95) {$[7.99388,9.43075]$};
+\node[anchor=west,font=\footnotesize] at (16.2,1.95) {$\simeq9.96972178$};
+\node[anchor=west,font=\footnotesize] at (16.2,.95) {$[15.056499,15.066300]$};
+\end{tikzpicture}

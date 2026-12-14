@@ -1,0 +1,54 @@
+{
+  "result": "PASS",
+  "protocol": "scaled mixture",
+  "potentials_sha256": "b7e8ccdcc5d383baafd59e199a5574d52386df4cc490c1be2a933f196b54ee1c",
+  "transfers_sha256": "6ad149b7965e27981e28495b0265abeda11e1539812c339b56026a0c7fbe3232",
+  "witness_sha256": "531bb63fffcf7397a379da0056583c440994ee07ed2be032dd3c5effb2bc242d",
+  "public_seed": 20261212,
+  "private_seed": 20261213,
+  "bits": {
+    "table": 7,
+    "permutation": 717,
+    "down": 724,
+    "up": 5
+  },
+  "padded_bytes_for_one_report": {
+    "down": 91,
+    "up": 1
+  },
+  "label_intervals_checked": 128,
+  "permutation_roundtrips": 384,
+  "all_address_decodes": 12288,
+  "independent_fraction_laws": 1152,
+  "pack_alignment_cases": 34,
+  "invalid_cases_rejected": 8,
+  "runs": [
+    {
+      "setup": "fixed regression fixture",
+      "singleton_inputs": 128,
+      "pair_inputs": 8128,
+      "exact_normalizations": 8256,
+      "two_way_roundtrips": 8256,
+      "distinct_labels": 1,
+      "distinct_addresses": 32,
+      "downstream_bytes": 747168,
+      "upstream_bytes": 5160,
+      "downstream_sha256": "65dc94933ad074ee2df2a5e80c94b87de326601aeb993e6fda48ae65dcc28eef",
+      "upstream_sha256": "0b9bf3e2813839af353709bb7693a87c19fcaec6db3eacf8c8e0c058fcd5cb3c"
+    },
+    {
+      "setup": "fresh per input",
+      "singleton_inputs": 128,
+      "pair_inputs": 8128,
+      "exact_normalizations": 8256,
+      "two_way_roundtrips": 8256,
+      "distinct_labels": 50,
+      "distinct_addresses": 32,
+      "downstream_bytes": 747168,
+      "upstream_bytes": 5160,
+      "downstream_sha256": "c1dd82d10a99ee45aa96623fb937123be2ab53d70e51b5ae51c1592c5cb78935",
+      "upstream_sha256": "226513691e27dbe7a84fceb4cc3f884831745dec3bbfcaa9434170c2a4753a06"
+    }
+  ],
+  "scope": "Deterministic finite checks. No exhaustive permutation or distribution test."
+}

@@ -1,0 +1,51 @@
+{
+  "bank_sha256": "2a82aa62d4ccf5a900f5c77dcbc39f09deec62553c8cd64e8f219aecde043a8e",
+  "n": 128,
+  "address_count": 32,
+  "unit": "1e-16 bits per report; endpoints rounded outwards",
+  "intersection_hist": {
+    "6": 34,
+    "7": 471,
+    "8": 4290,
+    "9": 19554,
+    "10": 49896,
+    "11": 72821,
+    "12": 63829,
+    "13": 35926,
+    "14": 11715,
+    "15": 1546,
+    "16": 14
+  },
+  "uniform_over_singles_and_pairs": {
+    "simulator": [
+      144623592471,
+      144623592472
+    ],
+    "marginal_correction": [
+      12593443,
+      21487071
+    ],
+    "extra_information": [
+      144602105400,
+      144610999029
+    ],
+    "marginal_variance": "43764438156305057/20520598737111161123635200"
+  },
+  "uniform_over_pairs": {
+    "simulator": [
+      146901129360,
+      146901129361
+    ],
+    "marginal_correction": [
+      12993210,
+      22169158
+    ],
+    "extra_information": [
+      146878960203,
+      146888136151
+    ],
+    "marginal_variance": "43764438156305057/19889233641660111637708800"
+  },
+  "worst_prior_after_public_two_transitive_relabeling": "uniform over all pairs",
+  "upper_absolute_marginal_derivative": 59994417
+}

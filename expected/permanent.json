@@ -1,0 +1,187 @@
+{
+  "unit": "1e-15: bits except eps is natural log; endpoints outward",
+  "bank_sha256": "29939a38e0ef870bc7bca50913dac56efaccac61a7407be94f0e8b612e91f79d",
+  "native_PRR_information": [
+    359710112908109,
+    359710112908110
+  ],
+  "encoding_only_extra": [
+    4055408583632,
+    4056498529380
+  ],
+  "encoding_simulator_KL": [
+    4056660819095,
+    4056660819096
+  ],
+  "instantaneous_limits_as_m_tends_to_infinity": {
+    "raw_PRR_extra": 0,
+    "compressed_PRR_extra": [
+      4055408583632,
+      4056498529380
+    ]
+  },
+  "observations": {
+    "1": {
+      "I_historical_IRR": [
+        23274517599836,
+        23274517599837
+      ],
+      "historical_pure_epsilon": [
+        534275086440297,
+        534275086440298
+      ],
+      "raw_PRR_extra": [
+        336435595308272,
+        336435595308273
+      ],
+      "compressed_PRR_total_extra": [
+        340491003891905,
+        340492093837653
+      ]
+    },
+    "2": {
+      "I_historical_IRR": [
+        44000678674748,
+        44000678674749
+      ],
+      "historical_pure_epsilon": [
+        990369075994850,
+        990369075994851
+      ],
+      "raw_PRR_extra": [
+        315709434233360,
+        315709434233361
+      ],
+      "compressed_PRR_total_extra": [
+        319764842816992,
+        319765932762740
+      ]
+    },
+    "4": {
+      "I_historical_IRR": [
+        79666349865763,
+        79666383279431
+      ],
+      "historical_pure_epsilon": [
+        1573576993009707,
+        1573576993009708
+      ],
+      "raw_PRR_extra": [
+        280043729628678,
+        280043763042346
+      ],
+      "compressed_PRR_total_extra": [
+        284099138212311,
+        284100261571725
+      ]
+    },
+    "8": {
+      "I_historical_IRR": [
+        135240550957300,
+        135240854040250
+      ],
+      "historical_pure_epsilon": [
+        1955281019100937,
+        1955281019100938
+      ],
+      "raw_PRR_extra": [
+        224469258867859,
+        224469561950809
+      ],
+      "compressed_PRR_total_extra": [
+        228524667451491,
+        228526060480189
+      ]
+    },
+    "16": {
+      "I_historical_IRR": [
+        209500520095866,
+        209502406181046
+      ],
+      "historical_pure_epsilon": [
+        2040027667628525,
+        2040027667628526
+      ],
+      "raw_PRR_extra": [
+        150207706727063,
+        150209592812243
+      ],
+      "compressed_PRR_total_extra": [
+        154263115310696,
+        154266091341623
+      ]
+    },
+    "32": {
+      "I_historical_IRR": [
+        287108994108779,
+        287116053414294
+      ],
+      "historical_pure_epsilon": [
+        2043297549897531,
+        2043297549897532
+      ],
+      "raw_PRR_extra": [
+        72594059493815,
+        72601118799330
+      ],
+      "compressed_PRR_total_extra": [
+        76649468077447,
+        76657617328709
+      ]
+    },
+    "64": {
+      "I_historical_IRR": [
+        340501296515525,
+        340515746181030
+      ],
+      "historical_pure_epsilon": [
+        2043302495052501,
+        2043302495052502
+      ],
+      "raw_PRR_extra": [
+        19194366727079,
+        19208816392584
+      ],
+      "compressed_PRR_total_extra": [
+        23249775310712,
+        23265314921964
+      ]
+    },
+    "128": {
+      "I_historical_IRR": [
+        358088977827231,
+        358106840790159
+      ],
+      "historical_pure_epsilon": [
+        2043302495063962,
+        2043302495063963
+      ],
+      "raw_PRR_extra": [
+        1603272117950,
+        1621135080878
+      ],
+      "compressed_PRR_total_extra": [
+        5658680701583,
+        5677633610258
+      ]
+    },
+    "256": {
+      "I_historical_IRR": [
+        359677847167615,
+        359696046921114
+      ],
+      "historical_pure_epsilon": [
+        2043302495063962,
+        2043302495063963
+      ],
+      "raw_PRR_extra": [
+        14065986995,
+        32265740494
+      ],
+      "compressed_PRR_total_extra": [
+        4069474570627,
+        4088764269873
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "Finite moment identities with anchor blocks of size two.",
+  "anchors": [
+    {
+      "n": 14,
+      "k": 4,
+      "block_size": 2,
+      "main_slots": 6,
+      "measure_points": 5,
+      "nu_multiplier": "16016/1026449",
+      "mixed_square_bounds": 96,
+      "signed_terms": 14400,
+      "anchor_identities": 90,
+      "nonzero_anchor_values": 88,
+      "rank_residual_bounds": 6
+    },
+    {
+      "n": 16,
+      "k": 5,
+      "block_size": 2,
+      "main_slots": 6,
+      "measure_points": 5,
+      "nu_multiplier": "23296/1550195",
+      "mixed_square_bounds": 192,
+      "signed_terms": 28800,
+      "anchor_identities": 90,
+      "nonzero_anchor_values": 89,
+      "rank_residual_bounds": 6
+    }
+  ],
+  "rao": [
+    {
+      "n": 4,
+      "k": 2,
+      "family": 5,
+      "gram_entries_per_coefficient": 15,
+      "mass": "3/2",
+      "shells": 5,
+      "zero_shells": 2,
+      "null_polynomial_tested": true
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "family": 12,
+      "gram_entries_per_coefficient": 78,
+      "mass": "3/2",
+      "shells": 7,
+      "zero_shells": 0,
+      "null_polynomial_tested": false
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "family": 37,
+      "gram_entries_per_coefficient": 703,
+      "mass": "3/2",
+      "shells": 9,
+      "zero_shells": 2,
+      "null_polynomial_tested": false
+    },
+    {
+      "n": 10,
+      "k": 5,
+      "family": 92,
+      "gram_entries_per_coefficient": 4278,
+      "mass": "3/2",
+      "shells": 11,
+      "zero_shells": 0,
+      "null_polynomial_tested": false
+    }
+  ],
+  "result": "PASS"
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Exact finite identities only. Asymmetric fixture event and unconditional mask moments.",
+  "direct": {
+    "n": 4,
+    "M": 16,
+    "histograms": 25,
+    "input_count": 10,
+    "distinct_a": 2,
+    "distinct_a2": 6,
+    "max_residual": "46181597569/16438922376360",
+    "max_pair_term": "192544680925/56988264238048",
+    "density_range": [
+      "81/100",
+      "121/100"
+    ],
+    "max_chi_exact": "77877497972162668440134396172463517/190420033720319729442247549017600000000"
+  },
+  "mask_parameter_cases": 198,
+  "integral_weight_cases": 43,
+  "overlap_cases": 10302,
+  "result": "PASS"
+}

@@ -1,0 +1,46 @@
+{
+  "strict": {
+    "domains": [
+      {
+        "domain": "chatgpt.com",
+        "count": 36268332
+      },
+      {
+        "domain": "ebay.com",
+        "count": 7211926
+      },
+      {
+        "domain": "login.gov",
+        "count": 7017655
+      },
+      {
+        "domain": "va.gov",
+        "count": 4503421
+      },
+      {
+        "domain": "usajobs.gov",
+        "count": 4247654
+      },
+      {
+        "domain": "bing.com",
+        "count": 3762525
+      },
+      {
+        "domain": "facebook.com",
+        "count": 3227669
+      },
+      {
+        "domain": "static.microsoft",
+        "count": 3106242
+      },
+      {
+        "domain": "aocr.org",
+        "count": 2918803
+      },
+      {
+        "domain": "msn.com",
+        "count": 2586214
+      }
+    ]
+  }
+}

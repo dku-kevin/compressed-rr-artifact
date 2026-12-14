@@ -1,0 +1,121 @@
+{
+  "selected": "bank24000.bin",
+  "selected_by": "among feasible candidates improving uniform actual, minimize certified worst-prior upper",
+  "setting": "one fixed published bank, independent fresh 32-ary column shifts, no added coordinate relabeling",
+  "baseline": {
+    "uniform_actual_bits_1e16": [
+      149717509658,
+      149727322863
+    ],
+    "worst_prior_actual_bits_1e16": [
+      372171478374,
+      386611812453
+    ]
+  },
+  "candidates": {
+    "20000": {
+      "bank_sha256": "a706ec5e6ff78127c58689bba4cbc2f0c4f41733bc182fea7c90ae3ac6f02c44",
+      "eligibility": {
+        "overlap_hist": {
+          "14": 11590,
+          "12": 64740,
+          "13": 36239,
+          "10": 49224,
+          "9": 20337,
+          "11": 71662,
+          "8": 4285,
+          "15": 1425,
+          "7": 524,
+          "19": 51,
+          "6": 19
+        },
+        "checked": 260096,
+        "invalid_count": 51,
+        "first_violation": [
+          0,
+          40,
+          0,
+          19
+        ]
+      }
+    },
+    "24000": {
+      "bank_sha256": "2149723463c5b7311b78e2a74f5d760860c27a1769c1582ae9788c433b789691",
+      "eligibility": {
+        "overlap_hist": {
+          "15": 1634,
+          "11": 72258,
+          "13": 35910,
+          "9": 19953,
+          "10": 49815,
+          "8": 4292,
+          "14": 11854,
+          "12": 63857,
+          "7": 489,
+          "16": 10,
+          "6": 24
+        },
+        "checked": 260096,
+        "invalid_count": 0,
+        "first_violation": null
+      },
+      "uniform_actual_bits_1e16": [
+        145985357332,
+        145994619313
+      ],
+      "worst_prior_actual_bits_1e16": [
+        232040656379,
+        233836158782
+      ],
+      "reduction_percent_uniform": [
+        2.486609851783005,
+        2.4991868280606915
+      ],
+      "reduction_percent_worst_prior": [
+        37.169779961747906,
+        39.98097085892611
+      ],
+      "direct_witness_bounds_1e16": [
+        232040656379,
+        233836158782
+      ]
+    },
+    "30000": {
+      "bank_sha256": "f82fa0bf73de8a9567841160603f3dfb8f7ddfdb0d01b5c1eb9c15899a700f77",
+      "eligibility": {
+        "overlap_hist": {
+          "11": 72297,
+          "12": 63955,
+          "10": 49810,
+          "14": 12036,
+          "9": 19959,
+          "13": 35770,
+          "15": 1499,
+          "8": 4271,
+          "7": 459,
+          "6": 27,
+          "16": 13
+        },
+        "checked": 260096,
+        "invalid_count": 0,
+        "first_violation": null
+      },
+      "uniform_actual_bits_1e16": [
+        145373932674,
+        145383046578
+      ],
+      "worst_prior_actual_bits_1e16": [
+        285714673290,
+        288915724757
+      ],
+      "reduction_percent_uniform": [
+        2.895094294515867,
+        2.907545600734034
+      ],
+      "reduction_percent_worst_prior": [
+        22.370267055589682,
+        26.09779006047984
+      ]
+    }
+  }
+}
