@@ -2,6 +2,10 @@
 
 This repository accompanies *What the Collector Learns from Compressed Randomized Response*. It contains the public aggregate counts, synthetic report model, experimental code and finite certificates. Run the commands from the repository root with Python assertions enabled. All checks run offline after installation.
 
+[Supplementary material (PDF, 72 pages)](supplement/TIT_Supplement.pdf) · [Reproduction guide](REPRODUCTION.md)
+
+The supplement contains the proofs, numerical bounds and experimental methods (Parts A–M). The experimental files from `TIT_Artifact.zip` are at the repository root. The scripts `checks/run_checks.py` and `checks/revision.py` mentioned on page 2 belong to the separate manuscript source archive, `TIT_Source.zip`.
+
 ## Getting started
 
 For a first check with Python 3.11 or later, run
