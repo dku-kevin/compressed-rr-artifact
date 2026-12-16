@@ -68,6 +68,7 @@ Replace `<key>` below with the corresponding file key. The three designs above e
 | Proposition 3 and Parts A–D | `bounds/converse/`, `bounds/upper/` and `sharp/run.py`. Part D gives the common test for four address counts. |
 | Table II and Part M.1 | `expected/<key>_uniform.json`, `expected/<key>_worst.json` and `expected/single.json`. For selection see [the fixed-table procedure](REPRODUCTION.md#fixed-tables). |
 | Table III and Supplementary Table 1 | `relabel/tight.json`, `relabel/top2.json` and `expected/common_<key>.json`. The full run recomputes the ten-domain intervals. |
+| Part M.1, host names | `python -IB reproduce.py --host-check` compares the published and shortened names on the reference table. This [sensitivity check](REPRODUCTION.md#host-names) requires g++ and also runs in the full suite. |
 | Table IV and Part M.3 | `expected/single.json`, `expected/repeated.json`, `expected/panel-b.csv` and `expected/sequence.txt` |
 | Supplementary Table 2 | `utility/repeat.py` and `expected/weights.json` |
 | Supplementary Figure 1 | `figure.py` and `expected/finite.tex` compare the five-bit optimum with two other protocols. The setup costs exclude the reply. |

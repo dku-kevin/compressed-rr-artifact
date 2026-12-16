@@ -171,6 +171,19 @@ Compare each result to `expected/common_<bank>.json`. Each record gives excess i
 
 For the equal-cost comparison between XOR 32 and cyclic 32, count a reversal when the excess intervals are disjoint and the corresponding exact gains have the opposite ordering. Counts are 16, 12 and 13 cohorts for the reference, mean-only and penalized tables, respectively. Only the reference table has a reversal after averaging over cohorts. The XOR rule uses the same ordering for all tables. The cyclic orderings were optimized separately, so these comparisons apply to the supplied orderings.
 
+### Host names
+
+Run `python -IB reproduce.py --host-check` with Python 3.11 or later and GNU g++ to reproduce the host-name comparison in Part M.1. The full run includes this check. It hashes both columns of `data/literal_sources.json` with the same CityHash seeds. The session counts, 32 cohorts, reference table and two 32-choice orderings stay fixed. Only the six shortened strings change. Each row compares XOR minus cyclic under the same mapping.
+
+| Host names | Excess difference (μbit per report) | Gain difference (successes per million) | Cohorts with opposite rankings |
+|---|---:|---:|---:|
+| Shortened, as in Table III | [−0.043270, −0.042784] | +0.026665 | 16/32 |
+| As published | [+0.004867, +0.004899] | +0.030926 | 14/32 |
+
+The aggregate rankings differ only for the shortened names. A positive excess difference favors XOR for reducing logarithmic loss. A positive gain difference favors XOR for top-two accuracy.
+
+The check uses the degree-14 intervals for Table III and degree 16 for the smaller difference with the published names. It subtracts interval endpoints outwards and compares the gains as exact fractions. For the mixture moments, `relabel/common_prior.py` combines masses of identical marked sets and sums over the shared coordinates of each tree, conditioning on the parent phase. The code checks that the graph is a forest and compares its second moment with the independent variance calculation. For guessing, domains remain distinct even when their marked sets coincide.
+
 ## Selector results and other verification
 
 Run `python -B relabel/run.py` from the repository root with NumPy 2.x to check the relabelings and the following finite algebra examples.

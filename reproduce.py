@@ -1,6 +1,7 @@
 """Run the offline checks from any working directory."""
 import argparse
 from collections import Counter
+from fractions import Fraction
 from hashlib import sha256
 import json
 import math
@@ -37,10 +38,13 @@ def compatible(actual, expected):
     return actual == expected
 
 
-def check_inputs(temp):
+def check_manifest():
     for line in (ROOT / "SHA256SUMS").read_text().splitlines():
         digest, path = line.split("  ", 1)
         assert sha256((ROOT/path).read_bytes()).hexdigest() == digest, path
+
+
+def check_inputs(temp):
     raw = load(DATA/"traffic.json")
     assert raw["taken_at"] == "2026-11-29T02:08:50.106Z"
     assert raw["query"]["metrics"] == [{"name":"sessions"}]
@@ -56,7 +60,9 @@ def check_inputs(temp):
     assert totals == expected and len(totals) == 10 and sum(totals.values()) == 74850441
     exe = Path(temp)/"cityhash"
     subprocess.run(["g++","-O2","-std=c++17",ROOT/"cityhash/City.cpp",ROOT/"cityhash/vector.cc","-o",exe],check=True)
-    lines = subprocess.check_output([exe,"Test","Bar",*sorted(totals)],text=True).splitlines()
+    assert len(mapping) == 10 and set(mapping.values()) == set(totals)
+    names = sorted(set(totals) | set(mapping))
+    lines = subprocess.check_output([exe,"Test","Bar",*names],text=True).splitlines()
     hashes = {}
     for line in lines:
         key,*values = line.split()
@@ -66,7 +72,44 @@ def check_inputs(temp):
             assert sum(1 << i for i in {x % 8 for x in bins[:4]}) == {"Test":42,"Bar":168}[key]
         else:
             hashes[key] = [sorted(set(bins[2*c:2*c+2])) for c in range(32)]
-    assert hashes == load(DATA/"domain_masks.json")
+    assert {d: hashes[d] for d in totals} == load(DATA/"domain_masks.json")
+    # Preserve domain identifiers and counts when changing the string hashed.
+    path = Path(temp)/"published_masks.json"
+    path.write_text(json.dumps({short: hashes[full] for full, short in mapping.items()}))
+    return path
+
+
+def common_prior(bank, *options):
+    return json.loads(subprocess.check_output([sys.executable, "-IB",
+        ROOT/"relabel/common_prior.py", "--bank", bank, *options]))
+
+
+def check_names(shortened, masks):
+    """Compare XOR 32 minus cyclic 32 on the reference table (Part M.1)."""
+    published = common_prior("baseline", "--published-masks", masks, "--degree", "16")
+
+    def gap(x, y):
+        lo = x["excess"][0] - y["excess"][1]
+        hi = x["excess"][1] - y["excess"][0]
+        gain = Fraction(x["gain_per_million"]) - Fraction(y["gain_per_million"])
+        assert (lo > 0 or hi < 0) and gain
+        return lo, hi, gain
+
+    for label, data, bounds, gain6, count in (
+        ("Shortened", shortened, (-43270, -42784), 26665, 16),
+        ("Published", published, (4867, 4899), 30926, 14),
+    ):
+        x, y = (data["results"][rule] for rule in ("xor32", "cycle32"))
+        lo, hi, gain = gap(x, y)
+        assert (lo, hi) == bounds and round(gain * 10**6) == gain6
+        reversals = 0
+        for i, (u, v) in enumerate(zip(x["by_cohort"], y["by_cohort"], strict=True)):
+            assert u["cohort"] == v["cohort"] == i
+            lower, _, delta = gap(u, v)
+            reversals += (lower > 0) != (delta > 0)
+        assert len(x["by_cohort"]) == 32 and reversals == count
+        announce(f"{label} names, XOR minus cyclic: excess [{lo/1e6:.6f}, {hi/1e6:.6f}] "
+                 f"microbits, gain {float(gain):.9f} per million, {reversals}/32 reversals.")
 
 
 def check_three():
@@ -132,13 +175,26 @@ def main():
     parser.add_argument("--quick",action="store_true",help="check the inputs, three-bit construction, fixed tables, one-report decisions and frames")
     parser.add_argument("--regenerate-tables", action="store_true",
                         help="regenerate the fixed tables and verify selection in Supplement M.1")
+    parser.add_argument("--host-check", action="store_true",
+                        help="only compare the published and shortened host strings in Part M.1")
     args=parser.parse_args()
+    if args.host_check and (args.quick or args.regenerate_tables):
+        parser.error("--host-check runs separately from the other modes")
     if not __debug__:
         raise RuntimeError("Python assertions must be enabled (omit -O)")
     sys.dont_write_bytecode=True
     os.environ["PYTHONDONTWRITEBYTECODE"]="1"
     with TemporaryDirectory() as temp:
-        check_inputs(temp)
+        if args.host_check:
+            masks = check_inputs(temp)
+            short = common_prior("baseline")
+            expected = load(EXPECTED/"common_baseline.json")["results"]
+            assert all(row == expected[name] for name, row in short["results"].items())
+            check_names(short, masks)
+            announce("PASS (host names)")
+            return
+        check_manifest()
+        masks = check_inputs(temp)
         announce("Verified manifest, public frequency snapshot and all 320 cohort masks.")
         if args.regenerate_tables:
             worker("fixed_tables/replay.py")
@@ -171,9 +227,10 @@ def main():
             worker("utility/tree.py")
             worker("relabel/run.py")
             for bank in ("baseline","mean","capped"):
-                fixed=json.loads(subprocess.check_output([sys.executable,"-IB",
-                    ROOT/"relabel/common_prior.py","--all-layouts","--bank",bank]))
+                fixed=common_prior(bank, "--all-layouts")
                 assert fixed==load(EXPECTED/f"common_{bank}.json")
+                if bank == "baseline":
+                    check_names(fixed, masks)
                 announce(f"Verified four ten-domain excess intervals and all cohorts for {bank}.")
             assert fixed["degree"]==14
             for label in ("xor32","cycle32"):

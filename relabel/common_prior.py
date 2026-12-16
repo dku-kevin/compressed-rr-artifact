@@ -17,9 +17,13 @@ import sys
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--bank",choices=("baseline","mean","capped"),default="capped")
 parser.add_argument("--all-layouts",action="store_true",help="include cyclic 16 and 64 as well as both 32-selector schemes")
+parser.add_argument("--published-masks", type=Path,
+                    help="use masks generated from the published host names by reproduce.py")
 parser.add_argument("--artifact", type=Path, default=Path(__file__).resolve().parents[1])
 parser.add_argument("--degree", type=int, default=14, choices=range(12, 25))
 args = parser.parse_args()
+if args.published_masks and (args.bank != "baseline" or args.all_layouts):
+    parser.error("the published-name check uses --bank baseline and the two 32-choice layouts")
 if not __debug__:
     raise RuntimeError("Assertions must be enabled")
 root = args.artifact.resolve()
@@ -33,7 +37,7 @@ def read(path):
     return json.loads((root / path).read_text(encoding="utf-8"))
 
 
-coords = read("data/domain_masks.json")
+coords = read(args.published_masks.resolve() if args.published_masks else "data/domain_masks.json")
 hosts = read("data/hosts.json")["strict"]["domains"]
 hosts = sorted(((row["count"], row["domain"]) for row in hosts), reverse=True)
 total = sum(n for n, d in hosts)
@@ -96,16 +100,18 @@ def powers(v):
 def moment(es, real):
     """Exact mixture moments. Check the observed overlap structure at runtime.
 
-    Every component is isolated, has one shared column, or has two shared
-    columns linked by one edge. In the last case, group the phases of the
-    second column by the score on that edge given the first column's phase.
+    Combine identical marked sets only for mixture moments. The guessing
+    calculation keeps the corresponding domains distinct.
     """
-    degree = Counter(i for pair, n in es for i in pair)
+    masses = Counter()
+    for pair, n in es:
+        masses[tuple(sorted(pair))] += n
+    degree = Counter(i for pair in masses for i in pair)
     assert len(degree) <= 20
     shared = {i for i, deg in degree.items() if deg > 1}
-    singles, hubs = [], []
+    singles, graph = [], defaultdict(list)
     leaves = defaultdict(list)
-    for e, mass in es:
+    for e, mass in masses.items():
         assert 1 <= len(e) <= 2 and len(set(e)) == len(e)
         keys, hists = t.histograms(words, e, mass, shared, real)
 
@@ -118,29 +124,37 @@ def moment(es, real):
             leaves[keys[0]].append([hist(hists[(i,)]) for i in range(32)])
         else:
             assert len(keys) == 2
-            hubs.append((keys, hists, mass))
+            i, j = keys
+            graph[i].append((j, hists, mass, False))
+            graph[j].append((i, hists, mass, True))
 
-    def leaf(i):
-        assert i in leaves
-        return [combine(v) for v in zip(*leaves.pop(i), strict=True)]
+    # Shared coordinates form a forest. Condition on the parent's phase
+    # and sum child moments over phases with the same edge score.
+    seen = set()
+    def branch(i, parent):
+        assert i not in seen
+        seen.add(i)
+        rows = [combine(v) for v in zip(*leaves[i], strict=True)] if leaves[i] else [ID]*32
+        for j, h, mass, reverse in graph[i]:
+            if j == parent:
+                continue
+            child = branch(j, i)
+            for x in range(32):
+                groups = defaultdict(list)
+                for y in range(32):
+                    f = h[y, x] if reverse else h[x, y]
+                    v = next(iter(f))
+                    assert f[v] == 1 and len(f) == 1
+                    groups[v].append(child[y])
+                other = weighted(
+                    (1, merge(powers(v-t.UNIT*mass), [sum(u) for u in zip(*sub)]))
+                    for v, sub in groups.items())
+                rows[x] = merge(rows[x], other)
+        return rows
 
-    for (i, j), h, mass in hubs:
-        left, right = leaf(i), leaf(j)
-        rows = []
-        for x in range(32):
-            groups = defaultdict(list)
-            for y in range(32):
-                f = h[x, y]
-                v = next(iter(f))
-                assert f[v] == 1 and len(f) == 1
-                groups[v].append(right[y])
-            other = weighted(
-                (1, merge(powers(v-t.UNIT*mass), [sum(u) for u in zip(*sub)]))
-                for v, sub in groups.items())
-            rows.append(merge(left[x], other))
-        singles.append([sum(u) for u in zip(*rows)])
-    for i in list(leaves):
-        singles.append([sum(u) for u in zip(*leaf(i))])
+    for i in sorted(shared):
+        if i not in seen:
+            singles.append([sum(u) for u in zip(*branch(i, None))])
     values = combine(singles)
     assert values[0] == 32**len(degree) and values[1] == 0
     return [v*32**(20-len(degree)) for v in values]
@@ -244,8 +258,10 @@ def report(kind, size):
         corr += delta
         gain += diff
     gain /= 32
-    expected = F(original["banks"][args.bank][kind+str(size)]["top2"])-F(original["native_top2"])
-    assert gain == expected
+    assert gain >= 0
+    if not args.published_masks:
+        expected = F(original["banks"][args.bank][kind+str(size)]["top2"])-F(original["native_top2"])
+        assert gain == expected
     return dict(excess=interval(lo, hi, corr/32, 32*size), gain_per_million=str(gain*10**6),
                 by_cohort=by_cohort)
 
